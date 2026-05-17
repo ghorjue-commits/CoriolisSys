@@ -1,0 +1,467 @@
+/* ==========================================================================
+   VARIABLES CSS Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #111827;
+    --text-main: #0f130b;
+    --text-muted: #64748b;
+    --text-light: #f8fafc;
+    --color-primary: #0284c7;
+    --color-primary-hover: #0369a1;
+    --success: #020c09;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --border-color: #e2e8f0;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   DISEÑO ESTRUCTURAL CON CSS GRID (Macro Layout)
+   ========================================================================== */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 70px 1fr auto;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer";
+    min-height: 100vh;
+}
+
+/* Asignación de áreas del Grid */
+.sidebar { grid-area: sidebar; }
+.header { grid-area: header; }
+.main-content { grid-area: main; }
+.footer { grid-area: footer; }
+
+/* ==========================================================================
+   BARRA LATERAL (Sidebar)
+   ========================================================================== */
+.sidebar {
+    background-color: var(--bg-sidebar);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.sidebar-brand i {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+}
+
+.sidebar-brand h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8; /* Gris claro para que resalte sobre el fondo oscuro */
+    text-decoration: none;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+/* Cuando pasas el mouse por encima o usas el teclado */
+.sidebar-menu a:hover, 
+.sidebar-menu a:focus {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+/* El botón que está seleccionado actualmente */
+.sidebar-menu a.active {
+    color: #ffffff !important;
+    background-color: var(--color-primary);
+}
+
+/* Pseudo-clases e interactividad */
+.sidebar-menu a:hover, 
+.sidebar-menu a:focus {
+    color: var(--text-light);
+    background-color: rgba(255, 255, 255, 0.05);
+    outline: none;
+}
+
+.sidebar-menu a.active {
+    color: var(--text-light);
+    background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   ENCABEZADO SUPERIOR (Header) - Flexbox
+   ========================================================================== */
+.header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    width: 300px;
+}
+
+.header-search i {
+    color: var(--text-muted);
+}
+
+.header-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    color: var(--text-main);
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.notification-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.notification-btn:hover,
+.notification-btn:focus {
+    color: var(--color-primary);
+    outline: none;
+}
+
+.notification-btn .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--danger);
+    border-radius: 50%;
+}
+
+.profile-details {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ÁREA PRINCIPAL (Main Content)
+   ========================================================================== */
+.main-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.main-title h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.main-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Tarjetas Internas - Flexbox para alineación */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--bg-secondary);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.card-inner h3 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.card-icon {
+    font-size: 1.75rem;
+    padding: 0.75rem;
+    border-radius: 12px;
+}
+
+/* Clases de colores utilitarias para iconos */
+.icon-blue { background-color: #e0f2fe; color: #0369a1; }
+.icon-green { background-color: #d1fae5; color: #047857; }
+.icon-orange { background-color: #ffedd5; color: #c2410c; }
+.icon-teal { background-color: #ccfbf1; color: #0f766e; }
+.text-success { color: var(--success); }
+
+/* ==========================================================================
+   COMPONENTE DE TABLA DE DATOS
+   ========================================================================== */
+.table-container {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--text-light);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--color-primary-hover);
+    outline: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+}
+
+tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Badges de Estado */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.success { background-color: #d1fae5; color: #065f46; }
+.status-badge.warning { background-color: #fef3c7; color: #92400e; }
+.status-badge.danger { background-color: #fee2e2; color: #991b1b; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD Y MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* En tablets achicamos un poco la barra lateral */
+    .dashboard-container {
+        grid-template-columns: 80px 1fr;
+    }
+    .sidebar-brand h2, 
+    .sidebar-menu span {
+        display: none; /* Oculta el texto para dejar solo iconos */
+    }
+    .sidebar-brand {
+        justify-content: center;
+        padding-left: 0;
+    }
+    .sidebar-menu a {
+        justify-content: center;
+        padding: 0.85rem 0;
+    }
+}
+
+@media (max-width: 768px) {
+    /* En dispositivos móviles colapsamos la estructura a 1 sola columna */
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    .sidebar {
+        padding: 0.75rem 1rem;
+    }
+
+    .sidebar-brand {
+        display: none; /* Ocultamos el logo en móvil para ahorrar espacio */
+    }
+
+    .sidebar-menu {
+        flex-direction: row; /* La navegación pasa a ser horizontal superior */
+        justify-content: space-around;
+        gap: 0;
+    }
+
+    .sidebar-menu a {
+        padding: 0.5rem;
+    }
+
+    .sidebar-menu a span {
+        display: none;
+    }
+
+    .header {
+        padding: 0 1rem;
+        height: 60px;
+    }
+
+    .header-search {
+        width: 160px; /* Reducimos buscador */
+    }
+
+    .profile-name {
+        display: none; /* Ocultamos nombre del usuario, dejamos solo foto */
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .table-container {
+        overflow-x: auto; /* Permite scroll horizontal en la tabla si es muy ancha */
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 1rem;
+    }
+}

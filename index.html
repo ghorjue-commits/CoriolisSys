@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Gestión Administrativa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar" role="navigation" aria-label="Menú principal">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h2>CoriolisSys</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" id="menu-inicio" class="active" onclick="navegarA('inicio')"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+                <li><a href="#" id="menu-inventario" onclick="navegarA('inventario')"><i class="fa-solid fa-boxes-stacked"></i> <span>Inventario</span></a></li>
+                <li><a href="#" id="menu-recepciones" onclick="navegarA('recepciones')"><i class="fa-solid fa-truck-ramp-box"></i> <span>Recepciones</span></a></li>
+                <li><a href="#" id="menu-usuarios" onclick="navegarA('usuarios')"><i class="fa-solid fa-users"></i> <span>Usuarios</span></a></li>
+                <li><a href="#" id="menu-configuracion" onclick="navegarA('configuracion')"><i class="fa-solid fa-gears"></i> <span>Configuración</span></a></li>
+            </ul>
+        </aside>
+
+        <header class="header">
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Buscar en el sistema..." aria-label="Buscar">
+            </div>
+            <div class="header-profile">
+                <button class="notification-btn" aria-label="Notificaciones">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge"></span>
+                </button>
+                <div class="profile-details">
+                    <img src="https://via.placeholder.com/40" alt="Foto de perfil del usuario" class="profile-img">
+                    <span class="profile-name">Administrador</span>
+                </div>
+            </div>
+        </header>
+        <main class="main-content" id="contenedor-principal" role="main">
+   
+            <div class="main-title">
+                <h1>Panel de Control</h1>
+                <p>Monitoreo y analítica del sistema en tiempo real.</p>
+            </div>
+
+            <section class="cards-grid" aria-label="Métricas clave">
+                
+                <div class="card">
+                    <div class="card-inner">
+                        <h3>OPERACIONES</h3>
+                        <span class="card-value">1,248</span>
+                    </div>
+                    <i class="fa-solid fa-calculator card-icon icon-blue"></i>
+                </div>
+
+                <div class="card">
+                    <div class="card-inner">
+                        <h3>EFICIENCIA</h3>
+                        <span class="card-value">94.2%</span>
+                    </div>
+                    <i class="fa-solid fa-gauge-high card-icon icon-green"></i>
+                </div>
+
+                <div class="card">
+                    <div class="card-inner">
+                        <h3>ALERTAS</h3>
+                        <span class="card-value">2</span>
+                    </div>
+                    <i class="fa-solid fa-triangle-exclamation card-icon icon-orange"></i>
+                </div>
+
+                <div class="card">
+                    <div class="card-inner">
+                        <h3>ESTADO</h3>
+                        <span class="card-value text-success">Activo</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check card-icon icon-teal"></i>
+                </div>
+
+            </section>
+
+            <section class="data-section" aria-label="Registros recientes">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Últimos Eventos Registrados</h2>
+                        <button class="btn-primary">Ver todo</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Descripción del Evento</th>
+                                <th>Fecha/Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1024</td>
+                                <td>Sincronización de base de datos SQL exitosa</td>
+                                <td>Hoy, 14:32</td>
+                                <td><span class="status-badge success">Completado</span></td>
+                            </tr>
+                            <tr>
+                                <td>#1023</td>
+                                <td>Lectura de variables del controlador principal</td>
+                                <td>Hoy, 12:15</td>
+                                <td><span class="status-badge success">Completado</span></td>
+                            </tr>
+                            <tr>
+                                <td>#1022</td>
+                                <td>Actualización de parámetros de red masiva</td>
+                                <td>Ayer, 18:45</td>
+                                <td><span class="status-badge warning">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td>#1021</td>
+                                <td>Fallo temporal de comunicación en nodo secundario</td>
+                                <td>Ayer, 09:10</td>
+                                <td><span class="status-badge danger">Error</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sistema de Gestión Interno. Todos los derechos reservados.</p>
+            <p>Versión 2.1.0-A</p>
+        </footer>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
